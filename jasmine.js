@@ -88,6 +88,14 @@ describe("Holidays", function () {
         var result = nasdaqStatus('2021-01-16T09:30:00-05:00');
         expect(result).toEqual({currentStatus: 'CLOSED', nextStatus: 'OPEN', timeUntilNextStatus: '3d 0h 0m 0s'});
     });
+    it("Juneteenth on Saturday, observed on Friday 09:30", function () {
+        var result = nasdaqStatus('2027-06-18T09:30:00-04:00');
+        expect(result).toEqual({currentStatus: 'CLOSED', nextStatus: 'OPEN', timeUntilNextStatus: '3d 0h 0m 0s'});
+    });
+    it("Christmas on Saturday, observed on Friday December 24 09:30", function () {
+        var result = nasdaqStatus('2027-12-24T09:30:00-05:00');
+        expect(result).toEqual({currentStatus: 'CLOSED', nextStatus: 'OPEN', timeUntilNextStatus: '3d 0h 0m 0s'});
+    });
 });
 
 describe("Early Close", function () {
